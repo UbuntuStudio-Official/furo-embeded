@@ -1,0 +1,56 @@
+{% if version_language_selector is defined and version_language_selector %}
+<nav class="version-language-selector" aria-label="Language and version selector">
+  <details>
+    <summary>
+      {% set languages = version_language_selector.languages | default([], true) %}
+      {% set versions = version_language_selector.versions | default([], true) %}
+      {% set current_language = languages | selectattr("current") | first %}
+      {% set current_version = versions | selectattr("current") | first %}
+      {% if current_language %}{{ current_language.name | e }}{% endif %}
+      {% if current_language and current_version %}<span aria-hidden="true"> · </span>{% endif %}
+      {% if current_version %}{{ current_version.name | e }}{% endif %}
+    </summary>
+    <div class="version-language-selector__options">
+      {% if languages %}
+      <section class="version-language-selector__group" aria-label="Language">
+        <strong>Language</strong>
+        <ul>
+          {% for item in languages %}
+          <li>
+            {% if item.current %}
+            <span aria-current="page">{{ item.name | e }}</span>
+            {% else %}
+            <a href="{{ item.url | e }}">{{ item.name | e }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if versions %}
+      <section class="version-language-selector__group" aria-label="Version">
+        <strong>Version</strong>
+        <ul>
+          {% for item in versions %}
+          <li>
+            {% if item.current %}
+            <span aria-current="page">{{ item.name | e }}</span>
+            {% else %}
+            <a href="{{ item.url | e }}">{{ item.name | e }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if version_language_selector.source_url %}
+      <a class="version-language-selector__source" href="{{ version_language_selector.source_url | e }}">
+        {{ version_language_selector.source_name | default("Upstream source") | e }}
+      </a>
+      {% endif %}
+    </div>
+  </details>
+</nav>
+{% endif %}

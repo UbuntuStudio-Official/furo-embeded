@@ -2,7 +2,7 @@
 the logo sits at the top of the left sidebar, the title next to it.
 
 ## one logo for both modes
-plain sphinx. the path is relative to `source/`, and sphinx copies the file into the build for you.
+The template ships Ubuntu Studio's official light and reverse wordmarks in `_static/`, configured as Furo's `light_logo` and `dark_logo`. To use one logo for both modes, set `html_logo`; the path is relative to `source/`, and sphinx copies the file into the build for you.
 
 ```py
 html_logo = "_static/logo.svg"
@@ -29,7 +29,7 @@ html_theme_options = {
 html_favicon = "_static/favicon.svg"
 ```
 
-both lines are already in `conf.py`, commented out, next to the `## change required` block.
+`html_favicon` is already set in `conf.py` to the Ubuntu Studio favicon. Replace its path to use a different icon.
 
 ## hide the project name
 when the logo already carries the name:

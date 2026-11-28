@@ -8,6 +8,8 @@ dark mode **inherits** every light mode variable and only overrides what has to 
 
 ## set them
 
+This template defaults to Ubuntu Studio blue (`#009BF9`) in light mode and a brighter blue (`#38B6FF`) in dark mode for readable contrast. Override these values in `html_theme_options` when a project needs a different palette.
+
 ```py
 html_theme_options = {
     "light_css_variables": {
@@ -47,7 +49,7 @@ pygments_dark_style = "monokai"
 `pygments_dark_style` is a furo addition, plain sphinx only has `pygments_style`.
 any [pygments style name](https://pygments.org/styles/) works.
 
-this template does not set either, so sphinx's default is used. it also sets `highlight_language = 'text'`, which means a code fence with no language gets no highlighting at all — see [code](../formatting/03-code.md).
+this template leaves the pygments styles at sphinx's default. it also sets `highlight_language = 'text'`, which means a code fence with no language gets no highlighting at all — see [code](../formatting/03-code.md).
 
 ## different content per mode
 not a color, but the same light / dark split. furo ships two classes:

@@ -10,10 +10,10 @@ already on here. the pip name is `sphinxext-opengraph`, the extension name uses 
 ## what this template sets
 
 ```py
-ogp_site_url = 'https://brucekomike.github.io/furo-embeded/'
+ogp_site_url = 'https://ubuntustudio.org/'
 #ogp_image = '_static/logo.svg'
 #ogp_image_alt = 'site logo'
-ogp_site_name = 'furo template'
+ogp_site_name = 'Ubuntu Studio Furo template'
 ogp_use_first_image = True
 ```
 

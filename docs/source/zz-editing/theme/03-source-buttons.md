@@ -16,7 +16,7 @@ these three hosts are recognised from the repository url, which is what this tem
 
 ```py
 html_theme_options = {
-    "source_repository": "https://github.com/brucekomike/furo-embeded",
+    "source_repository": "https://github.com/UbuntuStudio-Official/furo-embeded",
     "source_branch": "main",
     "source_directory": "docs/source/",
 }

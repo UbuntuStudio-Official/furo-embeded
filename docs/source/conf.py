@@ -7,10 +7,10 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 ## change required >>>
-project = 'template-intergrated'
-copyright = '2025, brucekomike'
-author = 'brucekomike'
-release = 'v0.3.0'
+project = 'Ubuntu Studio Documentation'
+copyright = '2026, Ubuntu Studio'
+author = 'Ubuntu Studio Contributors'
+release = ''
 language='en'
 ## change required <<<
 # 'en' 'jp' 'zh_CN'
@@ -72,27 +72,37 @@ exclude_patterns = ['_build', 'build', 'Thumbs.db',
 html_theme = 'furo'
 html_static_path = ['_static']
 ## change required >>>
-html_title = "furo template"
+html_title = "Ubuntu Studio Documentation"
 html_last_updated_fmt = ''
 html_css_files = [
         "footer.css",
+        "version-language-selector.css",
 ]
 html_theme_options = {
-    # github config here,
-    "source_repository": "https://github.com/brucekomike/furo-embeded",
+    "source_repository": "https://github.com/UbuntuStudio-Official/furo-embeded",
     "source_branch": "main",
     "source_directory": "docs/source/",
     # key navigation
     "navigation_with_keys": True,
+    "light_logo": "UbuntuStudio-logo-2022_RGB.svg",
+    "dark_logo": "UbuntuStudio-logo-2022_RGB_Reverse.svg",
+    "light_css_variables": {
+        "color-brand-primary": "#009BF9",
+        "color-brand-content": "#009BF9",
+    },
+    "dark_css_variables": {
+        "color-brand-primary": "#38B6FF",
+        "color-brand-content": "#38B6FF",
+    },
     # gitlab config here,
     #"source_view_link": "https://gitlab.change.this/OWNER/REPO/-/blob/main/docs/source/{filename}",
 }
+html_logo = "_static/UbuntuStudio-logo-2022_RGB.svg"
+html_favicon = "_static/favicon.png"
 highlight_language = 'text'
-#html_logo = '_static/logo.svg'
-#html_favicon = '_static/frameworker.svg'
-ogp_site_url = 'https://brucekomike.github.io/furo-embeded/'
+ogp_site_url = 'https://ubuntustudio.org/'
 #ogp_image = '_static/logo.svg'
-#ogp_image_alt = 'site logo'
-ogp_site_name = 'furo template'
+#ogp_image_alt = 'Ubuntu Studio logo'
+ogp_site_name = 'Ubuntu Studio Documentation'
 ogp_use_first_image = True
 ## change required <<<

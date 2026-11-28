@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="{{ version_landing.fallback_language | default('en') | replace('_', '-') | e }}" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  {% if version_landing.icon_url %}
+  <link rel="icon" href="{{ version_landing.icon_url | e }}">
+  {% endif %}
+  <style>
+    :root {
+      color-scheme: dark light;
+      --page-bg: #121417;
+      --surface-bg: #1c2128;
+      --text: #e6edf3;
+      --muted: #9da7b3;
+      --border: #39414b;
+      --link: #38B6FF;
+    }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page-bg: #ffffff;
+      --surface-bg: #f6f8fa;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --link: #009BF9;
+    }
+    html, body { min-height: 100%; background: var(--page-bg); color: var(--text); }
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 3rem auto; max-width: 52rem; padding: 0 1.25rem; }
+    a { color: var(--link); }
+    li { margin: .75rem 0; }
+    .theme-control { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.5rem; }
+    .theme-control label, .redirect-notice { color: var(--muted); }
+    .theme-control select, button {
+      border: 1px solid var(--border);
+      border-radius: .35rem;
+      padding: .35rem .65rem;
+      background: var(--surface-bg);
+      color: var(--text);
+      font: inherit;
+    }
+    .theme-control select:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--link); }
+    code { border-radius: .25rem; padding: .1rem .3rem; background: var(--surface-bg); color: var(--text); }
+  </style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const config = {{ version_landing | tojson }};
+      const storageKey = "furo-embeded-theme";
+      const validPreferences = ["system", "dark", "light"];
+      const media = window.matchMedia
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+      let preference = "system";
+
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (validPreferences.includes(saved)) preference = saved;
+      } catch (_) {}
+
+      const syncControl = () => {
+        const control = document.getElementById("theme-choice");
+        if (control) control.value = preference;
+      };
+      const systemTheme = () => media && media.matches ? "dark" : "light";
+      const applyTheme = (theme) => {
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+        syncControl();
+      };
+      const applySystemTheme = () => {
+        if (preference === "system") applyTheme(systemTheme());
+      };
+
+      // The markup and inline CSS are dark before this code runs.
+      applyTheme(preference === "system" ? "dark" : preference);
+      if (media) {
+        const onSystemChange = () => {
+          if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(() => window.requestAnimationFrame(applySystemTheme));
+          } else {
+            applySystemTheme();
+          }
+        };
+        if (media.addEventListener) media.addEventListener("change", onSystemChange);
+        else if (media.addListener) media.addListener(onSystemChange);
+        onSystemChange();
+      }
+
+      const normalized = (tag) => String(tag || "").replace(/_/g, "-").toLowerCase();
+      const languages = config.languages || [];
+      const preferences = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || config.fallback_language || "en"];
+      let selectedLanguage = null;
+      for (const candidate of preferences) {
+        const tag = normalized(candidate);
+        const match = languages.find((item) => {
+          const browserTags = item.browser_tags || [item.code];
+          return browserTags.some((supported) => {
+            const supportedTag = normalized(supported);
+            return tag === supportedTag || tag.startsWith(supportedTag + "-");
+          });
+        });
+        if (match) {
+          selectedLanguage = match;
+          break;
+        }
+      }
+      const fallbackLanguage = languages.find(
+        (item) => item.code === config.fallback_language
+      ) || languages[0] || { code: "en", name: "English" };
+      const language = selectedLanguage || fallbackLanguage;
+      root.lang = language.code.replace(/_/g, "-");
+      root.dataset.languageCode = language.code;
+
+      document.addEventListener("change", (event) => {
+        const control = event.target;
+        if (!control || control.id !== "theme-choice" || !validPreferences.includes(control.value)) return;
+        preference = control.value;
+        try {
+          if (preference === "system") localStorage.removeItem(storageKey);
+          else localStorage.setItem(storageKey, preference);
+        } catch (_) {}
+        applyTheme(preference === "system" ? systemTheme() : preference);
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key !== storageKey && event.key !== null) return;
+        preference = validPreferences.includes(event.newValue) ? event.newValue : "system";
+        applyTheme(preference === "system" ? systemTheme() : preference);
+      });
+      document.addEventListener("DOMContentLoaded", syncControl);
+      document.addEventListener("DOMContentLoaded", () => {
+        const status = document.getElementById("redirect-status");
+        const cancel = document.getElementById("cancel-redirect");
+        const defaultUrl = config.default_urls?.[language.code]
+          || config.default_urls?.[fallbackLanguage.code]
+          || config.default_url;
+        if (!defaultUrl || !status || !cancel) return;
+
+        let seconds = Number(config.redirect_seconds) || 10;
+        const languageText = selectedLanguage
+          ? language.name + " selected from browser language preferences."
+          : "No matching translation is available; falling back to " + fallbackLanguage.name + ".";
+        const updateStatus = () => {
+          status.textContent = languageText + " Opening " + config.default_title + " in " + seconds + " seconds.";
+        };
+        status.hidden = false;
+        cancel.hidden = false;
+        updateStatus();
+
+        const countdown = window.setInterval(() => {
+          seconds -= 1;
+          if (seconds <= 0) {
+            window.clearInterval(countdown);
+            return;
+          }
+          updateStatus();
+        }, 1000);
+        const redirect = window.setTimeout(() => window.location.replace(defaultUrl), seconds * 1000);
+        cancel.addEventListener("click", () => {
+          window.clearTimeout(redirect);
+          window.clearInterval(countdown);
+          cancel.hidden = true;
+          status.textContent = "Automatic redirect canceled. Choose a documentation version below.";
+        });
+      }, { once: true });
+    })();
+  </script>
+  <title>{{ version_landing.title | e }}</title>
+</head>
+<body>
+  <div class="theme-control">
+    <label for="theme-choice">Appearance</label>
+    <select id="theme-choice" aria-label="Color theme">
+      <option value="system">System</option>
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select>
+  </div>
+  <h1>{{ version_landing.title | e }}</h1>
+  <p>{{ version_landing.description | e }}</p>
+  <p id="redirect-status" class="redirect-notice" role="status" aria-live="polite" hidden></p>
+  <button id="cancel-redirect" type="button" hidden>Stay on this page</button>
+  <ul>
+    {% for item in version_landing.versions %}
+    {% set urls = item.language_urls | default({}, true) %}
+    <li>
+      <a href="{{ urls.get(version_landing.fallback_language, item.url) | e }}"
+         data-language-urls="{{ urls | tojson | forceescape }}">{{ item.name | e }}</a>
+      {% if item.ref %}<code>{{ item.ref | e }}</code>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <script>
+    (() => {
+      const language = document.documentElement.dataset.languageCode || document.documentElement.lang;
+      document.querySelectorAll("[data-language-urls]").forEach((link) => {
+        try {
+          const urls = JSON.parse(link.dataset.languageUrls);
+          if (urls[language]) link.href = urls[language];
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

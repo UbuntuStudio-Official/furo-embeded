@@ -1,5 +1,5 @@
 # quick start
-download [zip file](https://github.com/brucekomike/furo-embeded/archive/refs/heads/main.zip) or direct start from this template
+download [the Ubuntu Studio Furo template](https://github.com/UbuntuStudio-Official/furo-embeded/archive/refs/heads/main.zip) or start from this repository
 
 ## steps to fit this template to your needs.
 - Nearly all source files are located at `source` folder.

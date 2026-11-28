@@ -9,7 +9,7 @@ html_theme_options = {
     "footer_icons": [
         {
             "name": "GitHub",
-            "url": "https://github.com/brucekomike/furo-embeded",
+            "url": "https://github.com/UbuntuStudio-Official/furo-embeded",
             "html": """
                 <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
                     <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 ..."></path>
@@ -49,7 +49,7 @@ html_theme_options = {
     "footer_icons": [
         {
             "name": "GitHub",
-            "url": "https://github.com/brucekomike/furo-embeded",
+            "url": "https://github.com/UbuntuStudio-Official/furo-embeded",
             "html": "",
             "class": "fa-brands fa-github fa-2x",
         },
@@ -72,8 +72,8 @@ the copyright line and the links under it are **not** a furo option. they come f
 {{ super() }}
 <div class="footer-contribute">
   <ul>
-    <li><a href="https://github.com/brucekomike/furo-embeded">use this template</a></li>
-    <li><a href="https://yourcustomlink.invalid">Your Custom Link</a></li>
+    <li><a href="https://github.com/UbuntuStudio-Official/furo-embeded">Ubuntu Studio Furo template</a></li>
+    <li><a href="https://ubuntustudio.org">Ubuntu Studio official website</a></li>
   </ul>
 </div>
 {%- endblock footer -%}

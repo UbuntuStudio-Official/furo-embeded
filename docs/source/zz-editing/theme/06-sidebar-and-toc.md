@@ -56,6 +56,7 @@ html_sidebars = {
         "sidebar/navigation.html",
         "sidebar/ethical-ads.html",
         "sidebar/scroll-end.html",
+        "sidebar/version-language-selector.html",
         "sidebar/variant-selector.html",
     ]
 }
@@ -68,6 +69,11 @@ html_sidebars = {
 move `sidebar/brand.html` and `sidebar/search.html` below `scroll-start.html` to make the entire sidebar scroll, brand included.
 
 keep `sidebar/ethical-ads.html` if you host on read the docs.
+
+For an optional collapsed language/version selector, add
+`sidebar/version-language-selector.html` after `scroll-end.html`; see the
+[selector setup](08-version-language-selector.md) for its `html_context` data
+and CSS.
 
 :::{caution}
 furo treats this list as unstable. an upgrade can rename or reorder fragments and there is no deprecation warning for it.

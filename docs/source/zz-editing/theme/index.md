@@ -13,6 +13,8 @@ look and feel of the site. nearly all of it is driven by `html_theme_options` in
 05-announcement
 06-sidebar-and-toc
 07-injecting
+08-version-language-selector
+09-version-landing-page
 ```
 
 ## where each thing lives
@@ -26,6 +28,8 @@ look and feel of the site. nearly all of it is driven by `html_theme_options` in
 | footer icons | `footer_icons` | [footer](04-footer.md) |
 | top banner | `announcement` | [announcement](05-announcement.md) |
 | sidebars | `sidebar_hide_name`, `html_sidebars`, `hide-toc` | [sidebar and toc](06-sidebar-and-toc.md) |
+| language and version selector | `html_sidebars`, `html_context` | [language and version selector](08-version-language-selector.md) |
+| dark, timed version landing page | `html_additional_pages`, `html_context` | [version landing page](09-version-landing-page.md) |
 | your own css / js / html | `html_css_files`, `html_js_files`, `templates_path` | [injecting](07-injecting.md) |
 
 ## every key furo reads
@@ -60,7 +64,7 @@ furo inherits from sphinx's built in `basic` theme, but only the keys above are 
 
 ```py
 html_theme_options = {
-    "source_repository": "https://github.com/brucekomike/furo-embeded",
+    "source_repository": "https://github.com/UbuntuStudio-Official/furo-embeded",
     "source_branch": "main",
     "source_directory": "docs/source/",
     "navigation_with_keys": True,
