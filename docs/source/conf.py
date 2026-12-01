@@ -84,8 +84,8 @@ html_theme_options = {
     "source_directory": "docs/source/",
     # key navigation
     "navigation_with_keys": True,
-    "light_logo": "UbuntuStudio-logo-2022_RGB.svg",
-    "dark_logo": "UbuntuStudio-logo-2022_RGB_Reverse.svg",
+    "light_logo": "UbuntuStudio-logo.svg",
+    "dark_logo": "UbuntuStudio-logo.svg",
     "light_css_variables": {
         "color-brand-primary": "#009BF9",
         "color-brand-content": "#009BF9",
@@ -97,8 +97,8 @@ html_theme_options = {
     # gitlab config here,
     #"source_view_link": "https://gitlab.change.this/OWNER/REPO/-/blob/main/docs/source/{filename}",
 }
-html_logo = "_static/UbuntuStudio-logo-2022_RGB.svg"
-html_favicon = "_static/favicon.png"
+html_logo = "_static/UbuntuStudio-logo.svg"
+html_favicon = "_static/UbuntuStudio-logo.svg"
 highlight_language = 'text'
 ogp_site_url = 'https://ubuntustudio.org/'
 #ogp_image = '_static/logo.svg'
